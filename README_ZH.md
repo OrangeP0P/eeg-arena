@@ -22,6 +22,7 @@
 
 ## 🚩 News
 
+- **[2026-12-03]** [HEAR 官方仓库与预训练权重](https://github.com/OrangeP0P/HEAR) 已上线，欢迎使用！
 - **[2026-10-10]** 我们开源了 EEG-Arena 评测工具包 v0.00，并撰写了使用教程。
 - **[2026-09-30]** 我们建立了公开的 [模型排行榜](https://eeg.fm/) 与 [评测结果网站](https://eegarena.eeg.fm/)。
 - **[2026-09-30]** [EEG-Arena 完整论文](https://arxiv.org/abs/2609.32743) 已上线。
@@ -71,7 +72,7 @@ pip install "mamba-ssm @ git+https://github.com/state-spaces/mamba.git@v2.2.2" \
 > 评测所需权重合计约 `10.2 GiB`（`11.0 GB`），建议至少预留 `12 GB` 磁盘空间。完整目录结构如下：
 
 <details>
-<summary><img alt="📂 点击展开完整权重目录结构" src="https://img.shields.io/badge/%F0%9F%93%82%20%E7%82%B9%E5%87%BB%E5%B1%95%E5%BC%80-%E5%AE%8C%E6%95%B4%E6%9D%83%E9%87%8D%E7%9B%AE%E5%BD%95-0A7EA4?style=flat-square"></summary>
+<summary><strong>📂 点击展开完整权重目录结构</strong></summary>
 
 ```text
 models/
@@ -158,7 +159,7 @@ EEG-Arena 支持以下两种数据集文件准备方式，如果你想快速开�
 | 数据准备方式 | 适用场景 | 下载链接 | 说明 |
 |---|---|---|---|
 | ⚡ 下载标准化数据 | 快速复现实验，直接使用我们提供的标准化下游数据文件 | [ModelScope](https://www.modelscope.cn/datasets/orangeeg/eeg-arena) | [数据集说明](https://eeg.fm/benchmarks/datasets/) |
-| 🛠️ 从原始数据构建 | 使用 EEG-Arena 数据处理脚本，将本地原始数据集导出为下游格式 | [下载索引](https://eeg.fm/datasets/) | 框架按需构建并复用 HDF5 缓存 |
+| 🛠️ 从原始数据构建 | 使用 EEG-Arena 数据处理脚本，将本地原始数据集导出为下游格式 | [下载索引](https://eeg.fm/benchmarks/datasets/#:~:text=Find%20the%20original%20source%20for%20all%2023%20benchmark%20datasets.) | 框架按需构建并复用 HDF5 缓存 |
 
 #### 方式一：⚡ 使用标准化数据文件
 

@@ -22,6 +22,7 @@
 
 ## 🚩 News
 
+- **[2026-12-03]** The official [HEAR repository and pretrained weights](https://github.com/OrangeP0P/HEAR) are now available. Welcome to use them!
 - **[2026-10-10]** We released the EEG-Arena evaluation toolkit v0.00 together with this user guide.
 - **[2026-09-30]** We launched the public [model leaderboard](https://eeg.fm/) and [evaluation results website](https://eegarena.eeg.fm/).
 - **[2026-09-30]** The full [EEG-Arena paper](https://arxiv.org/abs/2609.32743) is now available.
@@ -71,7 +72,7 @@ Place all pretrained weights under `models/Weights/`, preserving the directory n
 > The complete set of evaluation weights occupies approximately `10.2 GiB` (`11.0 GB`). Reserve at least `12 GB` of disk space. The expected directory structure is shown below.
 
 <details>
-<summary><img alt="📂 Expand the complete weight directory structure" src="https://img.shields.io/badge/%F0%9F%93%82%20Expand-Complete%20Weight%20Layout-0A7EA4?style=flat-square"></summary>
+<summary><strong>📂 Expand the complete weight directory structure</strong></summary>
 
 ```text
 models/
@@ -158,7 +159,7 @@ EEG-Arena supports two ways to prepare dataset files. For the fastest start, use
 | Data preparation method | Best for | Download | Notes |
 |---|---|---|---|
 | ⚡ Download standardized data | Quickly reproducing experiments with our standardized downstream data files | [ModelScope](https://www.modelscope.cn/datasets/orangeeg/eeg-arena) | [Dataset documentation](https://eeg.fm/benchmarks/datasets/) |
-| 🛠️ Build from raw data | Exporting local raw datasets to the downstream format with EEG-Arena processing scripts | [Download index](https://eeg.fm/datasets/) | HDF5 caches are built on demand and reused |
+| 🛠️ Build from raw data | Exporting local raw datasets to the downstream format with EEG-Arena processing scripts | [Download index](https://eeg.fm/benchmarks/datasets/#:~:text=Find%20the%20original%20source%20for%20all%2023%20benchmark%20datasets.) | HDF5 caches are built on demand and reused |
 
 #### Option 1: ⚡ Use standardized data files
 
