@@ -527,6 +527,7 @@ def load_data(
     held_out_subject=None,
     data_ratio=1.0,
     sampling_seed=0,
+    model_channel_filter=None,
 ):
     """Load dataset with specified channel system
 
@@ -550,6 +551,7 @@ def load_data(
         input_format: 'patched' or 'raw' - only apply padding for 'patched'
         model_channel_space: Model-specific channel list. When provided, it is
             intersected with the user-selected channel_system.
+        model_channel_filter: Optional callable for filtering selected channels by model support.
         held_out_subject: Optional subject id used only for LOSO. When set, it
             takes precedence over the fold-to-subject mapping.
         data_ratio: Fraction of each split to keep, sampled deterministically.
@@ -578,6 +580,19 @@ def load_data(
         selection_label=selection["selection_label"],
         model_channel_space=model_channel_space,
     )
+    if model_channel_filter is not None:
+        filtered_channels = list(model_channel_filter(list(valid_channels)))
+        filtered_tokens = {_canonical_channel_token(channel) for channel in filtered_channels}
+        valid_channels = [
+            channel
+            for channel in valid_channels
+            if _canonical_channel_token(channel) in filtered_tokens
+        ]
+        if not valid_channels:
+            raise ValueError(
+                "Model channel filter removed every selected EEG channel for "
+                f"{dataset_name}:{task_name}."
+            )
 
     fold_idx = fold - 1 if split_mode in {"cs", "ws"} else None
     num_classes = None
@@ -947,6 +962,7 @@ def get_dataset(
     held_out_subject=None,
     data_ratio=1.0,
     sampling_seed=0,
+    model_channel_filter=None,
 ):
     """
     Load dataset using the dynamic registry.
@@ -969,6 +985,7 @@ def get_dataset(
         patch_size: Patch size for padding (default 200)
         input_format: 'patched' or 'raw'
         model_channel_space: Model-specific channel list
+        model_channel_filter: Optional callable for filtering selected channels by model support.
         build_params: HDF5BuildParams instance controlling preprocessing and cache key.
         cache_dir: Base cache directory for HDF5 files and locator CSVs.
         held_out_subject: Optional LOSO subject id. When set, it is resolved to
@@ -1028,6 +1045,7 @@ def get_dataset(
         channel_sparsity_config=channel_sparsity_config,
         patch_size=patch_size, input_format=input_format,
         model_channel_space=model_channel_space,
+        model_channel_filter=model_channel_filter,
         held_out_subject=held_out_subject,
         data_ratio=data_ratio,
         sampling_seed=sampling_seed,

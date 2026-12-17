@@ -9,7 +9,7 @@ MODEL_REGISTRY = {}
 
 
 def register_model(name, model_class, config_class=None, dataset_adapter_class=None,
-                  pretrain_adapter_class=None):
+                  pretrain_adapter_class=None, model_channel_resolver=None):
     """
     Register a model.
 
@@ -19,12 +19,16 @@ def register_model(name, model_class, config_class=None, dataset_adapter_class=N
         config_class: model config class (optional)
         dataset_adapter_class: fine-tune dataset adapter class (optional)
         pretrain_adapter_class: pretrain dataset adapter class (optional)
+        model_channel_resolver: optional ``resolver(channel_names, *,
+            channel_system, params)`` callable for models whose supported
+            channels are resolved dynamically instead of by a fixed vocabulary
     """
     MODEL_REGISTRY[name.lower()] = {
         'model_class': model_class,
         'config_class': config_class,
         'dataset_adapter_class': dataset_adapter_class,
         'pretrain_adapter_class': pretrain_adapter_class,
+        'model_channel_resolver': model_channel_resolver,
     }
 
 
@@ -55,6 +59,11 @@ def get_pretrain_adapter(name):
     if adapter_class is None:
         return None
     return adapter_class
+
+
+def get_model_channel_resolver(name):
+    """Get an optional dynamic model-channel resolver."""
+    return MODEL_REGISTRY.get(name.lower(), {}).get('model_channel_resolver')
 
 
 def list_models():
@@ -114,6 +123,7 @@ __all__ = [
     "get_finetune_adapter",
     "get_model",
     "get_model_config",
+    "get_model_channel_resolver",
     "get_pretrain_adapter",
     "has_model",
     "list_models",

@@ -145,6 +145,48 @@ class FinetuneDataLoader:
             usage_report={},
         )
 
+    def _get_model_channel_filter(self):
+        """Build the registered model's optional dynamic channel filter.
+
+        Most models either accept the user-selected channels directly or expose
+        a fixed channel vocabulary through ``get_model_channel_space``. Models
+        with name/geometry-dependent support register a resolver with the model
+        registry; the shared loader then applies it after dataset selection.
+        """
+        if not self.model_name:
+            return None
+
+        # Local import avoids a registry-autoload cycle while model packages are
+        # importing this shared data adapter.
+        from models.registry import get_model_channel_resolver
+
+        resolver = get_model_channel_resolver(self.model_name)
+        if resolver is None:
+            return None
+
+        def filter_channels(channel_names):
+            supported = list(
+                resolver(
+                    list(channel_names),
+                    channel_system=self.channel_system,
+                    params=self.args,
+                )
+            )
+            supported_tokens = {str(channel).replace(" ", "").casefold() for channel in supported}
+            unsupported = [
+                str(channel)
+                for channel in channel_names
+                if str(channel).replace(" ", "").casefold() not in supported_tokens
+            ]
+            if unsupported:
+                print(
+                    f"[{self.model_name}] Skipping {len(unsupported)} unsupported channel(s): "
+                    + ", ".join(unsupported)
+                )
+            return supported
+
+        return filter_channels
+
     def get_data_loader(self) -> Dict[str, Any]:
         """
         Get complete data loader
@@ -166,6 +208,7 @@ class FinetuneDataLoader:
             if self.model_name
             else None
         )
+        model_channel_filter = self._get_model_channel_filter()
 
         # Build HDF5BuildParams
         build_params = self._make_build_params()
@@ -181,6 +224,7 @@ class FinetuneDataLoader:
             patch_size=self.patch_size,
             input_format=self.input_format,
             model_channel_space=model_channel_space,
+            model_channel_filter=model_channel_filter,
             build_params=build_params,
             cache_dir=self.cache_dir,
             held_out_subject=self.held_out_subject,

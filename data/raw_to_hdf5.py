@@ -419,10 +419,11 @@ def _apply_task_recording_filter(
     filtered_path = os.path.abspath(
         os.path.join(cache_root, dataset_name, task_name, 'locator.csv')
     )
-    os.makedirs(os.path.dirname(filtered_path), exist_ok=True)
     tmp_path = f"{filtered_path}.tmp"
-    filtered.to_csv(tmp_path, index=False)
-    os.replace(tmp_path, filtered_path)
+    lock_path = os.path.join(os.path.dirname(filtered_path), ".locator_filter.lock")
+    with _exclusive_file_lock(lock_path, "locator_filter"):
+        filtered.to_csv(tmp_path, index=False)
+        os.replace(tmp_path, filtered_path)
 
     filtered_info = dict(source_locator_info)
     filtered_info['absolute_path'] = filtered_path
