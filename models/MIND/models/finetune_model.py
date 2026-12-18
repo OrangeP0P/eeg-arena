@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from ..config import DEFAULT_CHECKPOINT
+from ..config import DEFAULT_CHECKPOINT, MINDConfig
 from .backbone import RMSNorm
 from .coordinates import resolve_geometry
 from .encoder import MINDEncoder
@@ -21,7 +21,6 @@ class Model(nn.Module):
         super().__init__()
         self.params = params
         self.num_channels = int(getattr(params, "num_channels", 0))
-        self.embed_dim = 512
         if self.num_channels <= 0:
             raise ValueError("MIND requires data-loader populated num_channels")
 
@@ -44,7 +43,21 @@ class Model(nn.Module):
         self.channel_sources = geometry.channel_sources
         self.coordinate_registry_version = geometry.registry_version
 
-        self.backbone = MINDEncoder()
+        foundation_dir = getattr(params, "foundation_dir", None)
+        variant = getattr(params, "variant", None)
+        if variant is None and foundation_dir:
+            # Older runs may specify just the checkpoint filename.
+            filename = Path(foundation_dir).name
+            for name, info in MINDConfig.WEIGHT_VARIANTS.items():
+                if info["file"] == filename:
+                    variant = name
+                    break
+        self.variant = variant or MINDConfig.DEFAULT_VARIANT
+        if self.variant not in MINDConfig.WEIGHT_VARIANTS:
+            raise ValueError(f"Unknown MIND variant: {self.variant!r}")
+        spec = MINDConfig.WEIGHT_VARIANTS[self.variant]
+        self.backbone = MINDEncoder(**spec["encoder"])
+        self.embed_dim = self.backbone.embed_dim
         self.cls_query_token = nn.Parameter(torch.randn(1, 1, self.embed_dim))
         self.pooling = str(getattr(params, "mindx_pooling", "last"))
         self.classifier = nn.Sequential(
@@ -54,9 +67,7 @@ class Model(nn.Module):
         )
 
         if getattr(params, "use_pretrained_weights", True):
-            checkpoint_path = self._resolve_checkpoint_path(
-                getattr(params, "foundation_dir", DEFAULT_CHECKPOINT)
-            )
+            checkpoint_path = self._resolve_checkpoint_path(foundation_dir, spec["file"])
             self._load_pretrained(checkpoint_path)
 
         if getattr(params, "frozen", False):
@@ -70,11 +81,13 @@ class Model(nn.Module):
         )
 
     @staticmethod
-    def _resolve_checkpoint_path(value: str | os.PathLike) -> Path:
+    def _resolve_checkpoint_path(value: str | os.PathLike | None, filename: str) -> Path:
+        if not value or value == DEFAULT_CHECKPOINT:
+            value = Path(MINDConfig.WEIGHTS_DIR) / filename
         path = Path(value).expanduser()
         if path.is_dir():
-            base = path / Path(DEFAULT_CHECKPOINT).name
-            path = base if base.is_file() else path / "model.safetensors"
+            candidate = path / filename
+            path = candidate if candidate.is_file() else path / "model.safetensors"
         if not path.is_file():
             raise FileNotFoundError(f"MIND checkpoint not found: {path.resolve()}")
         return path.resolve()

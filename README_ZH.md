@@ -22,6 +22,8 @@
 
 ## 🚩 News
 
+- **[2026-12-18]** EEG-Arena 已支持 [MIND-EEG](https://mind.eeg.fm/)，这是一款使用 80 万小时脑电数据预训练的基础模型，欢迎试用！
+- **[2026-12-18]** 🔨 我们已将 [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf)（Meta）、[BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573)（NeurIPS 2026）和 [Mendr](https://neurips.cc/virtual/2026/loc/sydney/poster/149502)（NeurIPS 2026）接入 EEG-Arena。模型代码和完整榜单将于近期更新。
 - **[2026-12-03]** [HEAR 官方仓库与预训练权重](https://github.com/OrangeP0P/HEAR) 已上线，欢迎使用！
 - **[2026-10-10]** 我们开源了 EEG-Arena 评测工具包 v0.00，并撰写了使用教程。
 - **[2026-09-30]** 我们建立了公开的 [模型排行榜](https://eeg.fm/) 与 [评测结果网站](https://eegarena.eeg.fm/)。

@@ -5,7 +5,7 @@ Defines multiple standard EEG channel systems for selection
 from typing import List, Dict, Optional
 
 
-PUBLIC_CHANNEL_SYSTEM_CHOICES = ('19', '10-20', '10-10', '10-5', 'dynamic', 'custom')
+PUBLIC_CHANNEL_SYSTEM_CHOICES = ('19', '10-20', '10-10', '10-5', 'all', 'dynamic', 'custom')
 
 # Strict 19-channel classic 10-20 space used by most EEG FM models (CBraMod,
 # BENDR, LEAD, LaBraM, etc.).  Both the legacy IFSECN names (T3/T4/T5/T6) and
@@ -431,7 +431,7 @@ def get_channel_system(name: str = '10-20') -> List[str]:
 
     Args:
         name: Concrete channel system name. Public CLI choices are
-            10-20/10-10/10-5/dynamic/custom, while internal dataset-specific systems
+            10-20/10-10/10-5/all/dynamic/custom. Data-dependent channel sets
             are resolved before this function is called.
 
     Returns:

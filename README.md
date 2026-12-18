@@ -22,6 +22,8 @@
 
 ## 🚩 News
 
+- **[2026-12-18]** EEG-Arena now supports [MIND-EEG](https://mind.eeg.fm/), a foundation model pretrained on 800k hours of EEG recordings. Give it a try!
+- **[2026-12-18]** 🔨 We’ve integrated [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf) (Meta), [BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573) (NeurIPS 2026), and [Mendr](https://neurips.cc/virtual/2026/loc/sydney/poster/149502) (NeurIPS 2026) into EEG-Arena. We’ll release the model code and update the full leaderboard soon.
 - **[2026-12-03]** The official [HEAR repository and pretrained weights](https://github.com/OrangeP0P/HEAR) are now available. Welcome to use them!
 - **[2026-10-10]** We released the EEG-Arena evaluation toolkit v0.00 together with this user guide.
 - **[2026-09-30]** We launched the public [model leaderboard](https://eeg.fm/) and [evaluation results website](https://eegarena.eeg.fm/).

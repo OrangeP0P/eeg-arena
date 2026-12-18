@@ -3862,7 +3862,7 @@ def render_dashboard(payload: SitePayload) -> str:
 
     function renderComparisons(rows) {{
       renderLineCompare("compare-split", "compare-split-legend", "Split Mode", "split_mode", ["cs", "ws", "loso"], rows);
-      renderLineCompare("compare-channel", "compare-channel-legend", "Channel System", "channel_system", ["10-20", "10-10", "10-5", "dynamic", "custom"], rows);
+      renderLineCompare("compare-channel", "compare-channel-legend", "Channel System", "channel_system", ["10-20", "10-10", "10-5", "all", "dynamic", "custom"], rows);
       renderLineCompare("compare-clr", "compare-clr-legend", "Classifier LR Scale", "classifier_lr_scale", ["1", "5", "10"], rows);
     }}
 

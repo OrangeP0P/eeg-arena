@@ -113,7 +113,7 @@ def add_common_args(parser):
                             "See the model library in README.md for model input details.")
     parser.add_argument("--channel_system", type=str, default='10-20',
                        choices=list(PUBLIC_CHANNEL_SYSTEM_CHOICES),
-                       help="EEG channel system for data loading (10-20, 10-10, 10-5, dynamic, custom)")
+                       help="EEG channel system. Use all for the shared EEG channels in the task cache.")
     parser.add_argument(
         "--channel_variant",
         "--channel_sparsity_variant",

@@ -22,6 +22,7 @@ from data.channels import get_channel_system
 
 
 _DYNAMIC_CHANNEL_SYSTEM = "dynamic"
+_ALL_CHANNEL_SYSTEM = "all"
 
 
 def _norm_ch_prefix(name: str) -> str:
@@ -148,10 +149,13 @@ def _load_hdf5_common_eeg_channels(data_path):
     )
 
 
-def _load_npy_formatted_channels(data_path):
-    channel_list = np.load(f'{data_path}/channel.npy')
-    channel_str = ', '.join(channel_list)
+def _format_available_channels(channel_list):
+    channel_str = ', '.join(str(channel) for channel in channel_list)
     return channel_name_parser(channel_str).split(', ')
+
+
+def _load_npy_formatted_channels(data_path):
+    return _format_available_channels(np.load(f'{data_path}/channel.npy'))
 
 
 def _resolve_user_channel_selection(
@@ -202,9 +206,20 @@ def _resolve_user_channel_selection(
         raise ValueError(
             f"channel_count_target={channel_count_target} is only valid when channel_system='custom'."
         )
+    if channel_sparsity_config is not None:
+        raise ValueError("channel_sparsity_config is only valid when channel_system='custom'.")
+
+    if channel_system == _ALL_CHANNEL_SYSTEM:
+        # Use the cache's shared EEG channels before applying model-specific filters.
+        if os.path.isfile(data_path):
+            user_channels = _format_available_channels(_load_hdf5_common_eeg_channels(data_path))
+        else:
+            user_channels = _load_npy_formatted_channels(data_path)
+    else:
+        user_channels = get_channel_system(channel_system)
     return {
         "selection_label": f"channel_system:{channel_system}",
-        "user_channels": list(get_channel_system(channel_system)),
+        "user_channels": list(user_channels),
         "channel_count_target": None,
         "channel_variant": None,
         "channel_sparsity_config": None,
@@ -974,7 +989,8 @@ def get_dataset(
         split_mode: 'cs' (cross-subject), 'ws' (within-subject), 'loso',
             or 'cross_trial'
         channel_system: Public channel system request
-            ('10-20', '10-10', '10-5', 'dynamic', or 'custom'). 'dynamic' is resolved
+            ('19', '10-20', '10-10', '10-5', 'all', 'dynamic', or 'custom'). 'all'
+            requests the shared EEG channels in the cache. 'dynamic' is resolved
             only for finetune/experiment paths via the dataset registry.
         channel_variant: Optional channel sparsity subset identifier used only
             when channel_system == 'custom'.

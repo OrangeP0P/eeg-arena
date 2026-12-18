@@ -17,7 +17,7 @@ class MINDDefaults:
 
 
 class MINDConfig:
-    """Model-specific arguments and fixed v02 architecture metadata."""
+    """MIND weight variants and their encoder architectures."""
 
     MODEL_KEYS = [
         "dropout",
@@ -26,10 +26,17 @@ class MINDConfig:
         "mindx_coordinate_registry",
     ]
     WEIGHT_VARIANTS = {
-        "base": {
-            "file": "mind-base.safetensors",
-            "description": "MIND base encoder (22 layers, endpoint-aware geometry)",
+        name: {
+            "file": f"mind-{name}.safetensors",
+            "description": f"MIND {name} ({depth} layers, {heads} heads, {embed_dim} dimensions)",
+            "encoder": {"embed_dim": embed_dim, "heads": heads, "depth": depth},
         }
+        for name, embed_dim, heads, depth in (
+            ("tiny", 384, 6, 10),
+            ("small", 384, 6, 22),
+            ("base", 512, 8, 22),
+            ("large", 640, 10, 22),
+        )
     }
     DEFAULT_VARIANT = "base"
     WEIGHTS_DIR = WEIGHTS_DIRECTORY
