@@ -22,6 +22,7 @@
 
 ## 🚩 News
 
+- **[2026-12-24]** 🎉 祝贺 [@dingliang21](https://github.com/dingliang21) 和 [**DMAE-FM**](https://github.com/OrangeP0P/eeg-arena/issues/4) 团队！DMAE-FM 使用 **15,269 小时 EEG 数据**进行预训练，将电极映射至 20 个头皮区域，以适配不同的电极布局。团队提交了 [Protocol I](https://eeg.fm/benchmarks/overall-performance/) 下 **23 个数据集、57 个任务**的全量微调结果。**48 项进入前三，34 项位列第一**。
 - **[2026-12-18]** EEG-Arena 已支持 [MIND-EEG](https://mind.eeg.fm/)，这是一款使用 80 万小时脑电数据预训练的基础模型，欢迎试用！
 - **[2026-12-18]** 🔨 我们已将 [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf)（Meta）、[BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573)（NeurIPS 2026）和 [Mendr](https://neurips.cc/virtual/2026/loc/sydney/poster/149502)（NeurIPS 2026）接入 EEG-Arena。模型代码和完整榜单将于近期更新。
 - **[2026-12-03]** [HEAR 官方仓库与预训练权重](https://github.com/OrangeP0P/HEAR) 已上线，欢迎使用！
@@ -41,6 +42,43 @@
 - **统一评测**：支持大规模实验部署、调度与结果汇总。
 - **公开结果**：[Leaderboard](https://eeg.fm/leaderboards/) · [Evaluation Results](https://eegarena.eeg.fm/)。
 - **数据工具**：通过 [NeuroDoc](https://neurodoc.eeg.fm/) 持续、大规模扩展下游数据集。
+
+## 🏆 加入 Leaderboard
+
+### 1. Community Submission
+
+[![🚀 Submit Your Model](https://img.shields.io/badge/Submit_Your_Model-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/OrangeP0P/eeg-arena/issues/new?template=model_submission.yml) &nbsp; [![📖 Integration Guide](https://img.shields.io/badge/Integration_Guide-0969DA?style=for-the-badge&logo=gitbook&logoColor=white)](https://github.com/OrangeP0P/eeg-arena/blob/main/docs/model_interface.md)
+
+即使论文、代码或权重尚未公开，也欢迎通过下方表单提交模型与评测结果。
+
+- **模型与团队**　模型名称、贡献者、架构、参数量、预训练数据，以及已知的预训练与评测数据重叠情况。
+- **评测设置**　评测协议、预处理方式、被试划分、测试折（fold）、随机种子及训练配置。
+- **评测结果**　各任务在不同划分下的成绩，并注明不支持或尚未完成的评测。
+
+### 2. Official Evaluation
+
+论文或 arXiv 预印本、代码和预训练权重公开后，请在原 Issue 中补充链接与复现说明，申请**官方评测**。EEG-Arena 团队将核对数据重叠情况和数据划分，按照统一协议独立评测模型，并将复核后的结果发布到[官方排行榜](https://eeg.fm/leaderboards/)。
+
+### 🌟 Community Spotlight
+
+| 模型 | 贡献者 | 预训练时长 | 参数量 | 评测 | 状态 |
+|:--|:--|--:|--:|:--|:--|
+| [DMAE-FM](https://github.com/OrangeP0P/eeg-arena/issues/4) | [@dingliang21](https://github.com/dingliang21) | 15.3k 小时 | 101.9M | 57 个任务 · FFT | 📨 已提交 |
+| [LEAF](https://github.com/Jiang-Muyun/LEAF) | [@Jiang-Muyun](https://github.com/Jiang-Muyun) | 885.71 小时 | 26.42M | 已申请官方评测 | 📦 已公开 |
+
+<details>
+<summary><strong>查看模型状态说明</strong></summary>
+
+| 状态 | 含义 |
+|:--|:--|
+| 📨 Submitted | 已收到社区评测结果 |
+| 📦 Released | 论文、代码和权重已公开 |
+| 🔬 Evaluating | EEG-Arena 官方正在评测 |
+| ✅ Verified | 完成官方评测并正式上榜 |
+
+</details>
+
+---
 
 ## 🚀 Quick Start
 
@@ -260,12 +298,6 @@ python results/build_site.py \
 ### Step 6：🧩 接入你的模型、数据集
 
 EEG-Arena 提供统一的模型接口、数据集 registry、kernel 与预处理 pipeline，可快速接入并评测新的模型和数据集。模型接入方式见 [模型接口文档](docs/model_interface.md)。
-
----
-
-## 🏆 加入 Leaderboard
-
-如果您的模型已在 EEG-Arena Benchmark 上完成完整评测，并希望将其加入 [Leaderboard](https://eeg.fm/leaderboards/)，现阶段可以在本仓库提出 Issue，并附上模型说明、评测配置与完整评测结果。
 
 ---
 

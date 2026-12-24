@@ -22,6 +22,7 @@
 
 ## 🚩 News
 
+- **[2026-12-24]** 🎉 Congratulations to [@dingliang21](https://github.com/dingliang21) and the [**DMAE-FM**](https://github.com/OrangeP0P/eeg-arena/issues/4) team! Pretrained on **15,269 hours of EEG**, DMAE-FM maps electrodes to 20 scalp regions to accommodate different recording layouts. The team reported full fine-tuning results for all **57 tasks across 23 datasets** in [Protocol I](https://eeg.fm/benchmarks/overall-performance/). DMAE-FM would rank **in the top 3 on 48 tasks** and **first on 34**.
 - **[2026-12-18]** EEG-Arena now supports [MIND-EEG](https://mind.eeg.fm/), a foundation model pretrained on 800k hours of EEG recordings. Give it a try!
 - **[2026-12-18]** 🔨 We’ve integrated [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf) (Meta), [BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573) (NeurIPS 2026), and [Mendr](https://neurips.cc/virtual/2026/loc/sydney/poster/149502) (NeurIPS 2026) into EEG-Arena. We’ll release the model code and update the full leaderboard soon.
 - **[2026-12-03]** The official [HEAR repository and pretrained weights](https://github.com/OrangeP0P/HEAR) are now available. Welcome to use them!
@@ -41,6 +42,43 @@
 - **Unified evaluation**: large-scale experiment deployment, scheduling, and result aggregation.
 - **Public results**: [Leaderboard](https://eeg.fm/leaderboards/) · [Evaluation Results](https://eegarena.eeg.fm/).
 - **Data tooling**: sustainable, large-scale expansion of downstream datasets through [NeuroDoc](https://neurodoc.eeg.fm/).
+
+## 🏆 Join the Leaderboard
+
+### 1. Community Submission
+
+[![🚀 Submit Your Model](https://img.shields.io/badge/Submit_Your_Model-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/OrangeP0P/eeg-arena/issues/new?template=model_submission.yml) &nbsp; [![📖 Integration Guide](https://img.shields.io/badge/Integration_Guide-0969DA?style=for-the-badge&logo=gitbook&logoColor=white)](https://github.com/OrangeP0P/eeg-arena/blob/main/docs/model_interface.md)
+
+You can share your results before releasing your paper, code, or weights. Use the submission form to tell us about your model.
+
+- **Model and team** — name, contributors, architecture, parameter count, and pretraining data, including any known overlap with evaluation datasets.
+- **Evaluation setup** — protocol, preprocessing, subject splits, fold, seed, and training configuration.
+- **Results** — per-task scores for each split, with any unsupported or missing evaluations noted.
+
+### 2. Official Evaluation
+
+Once your paper or arXiv preprint, code, and pretrained weights are public, add the links and reproduction instructions to the same issue. The EEG-Arena team will check data overlap and splits, independently evaluate your model under the shared protocol, and publish the verified results on the [official leaderboard](https://eeg.fm/leaderboards/).
+
+### 🌟 Community Spotlight
+
+| Model | Contributor | Pretraining | Parameters | Evaluation | Status |
+|:--|:--|--:|--:|:--|:--|
+| [DMAE-FM](https://github.com/OrangeP0P/eeg-arena/issues/4) | [@dingliang21](https://github.com/dingliang21) | 15.3k hours | 101.9M | 57 tasks · FFT | 📨 Submitted |
+| [LEAF](https://github.com/Jiang-Muyun/LEAF) | [@Jiang-Muyun](https://github.com/Jiang-Muyun) | 885.71 hours | 26.42M | Official evaluation requested | 📦 Released |
+
+<details>
+<summary><strong>What do the model statuses mean?</strong></summary>
+
+| Status | Meaning |
+|:--|:--|
+| 📨 Submitted | EEG-Arena has received the community submission and evaluation results. |
+| 📦 Released | The paper, code, and pretrained weights are publicly available. |
+| 🔬 Evaluating | The EEG-Arena team is independently evaluating the model. |
+| ✅ Verified | The official evaluation is complete and the model is on the leaderboard. |
+
+</details>
+
+---
 
 ## 🚀 Quick Start
 
@@ -260,12 +298,6 @@ The generated page is written to `results/output/protocol_i_reve_base_full_ft/da
 ### Step 6: 🧩 Integrate your model or dataset
 
 EEG-Arena provides a unified model interface, dataset registry, kernels, and preprocessing pipelines for quickly integrating and evaluating new models and datasets. See the [model interface documentation](docs/model_interface.md) for model integration.
-
----
-
-## 🏆 Join the Leaderboard
-
-If your model has completed the full EEG-Arena Benchmark and you would like it to appear on the [Leaderboard](https://eeg.fm/leaderboards/), open an Issue in this repository and include the model description, evaluation configuration, and complete results.
 
 ---
 

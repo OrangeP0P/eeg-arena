@@ -1,0 +1,79 @@
+name: Submit your model
+description: Share your model and evaluation results with the EEG-Arena community.
+title: "[Model Submission] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to EEG-Arena! You can submit results before releasing your paper, code, or weights.
+        We credit your team when we feature author-reported results. Official leaderboard scores come from an independent evaluation.
+        Please share only public materials. You can update this issue with release links later.
+
+  - type: input
+    id: model
+    attributes:
+      label: Model name and variant
+      description: Use the name you would like us to display in Community Spotlight.
+    validations:
+      required: true
+
+  - type: input
+    id: contributors
+    attributes:
+      label: Contributors
+      description: List the team name and GitHub handles or names to credit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: model_details
+    attributes:
+      label: Architecture and pretraining
+      description: Describe the model, parameter count, pretraining sources, and total EEG hours. Specify whether the count includes a pretraining decoder. For supervised models, indicate that there was no pretraining.
+    validations:
+      required: true
+
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Pretraining data overlap
+      description: Identify any evaluation datasets used during pretraining. If there is no known overlap or you are unsure, say so.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evaluation
+    attributes:
+      label: Evaluation method
+      multiple: true
+      options:
+        - Full fine-tuning (FFT)
+        - Linear probing (LP)
+        - Training from scratch
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: Evaluation configuration
+      description: Describe the protocol, preprocessing, subject splits, fold, seed, and training settings. You can attach a configuration file or link to it. Note any differences from the published protocol.
+    validations:
+      required: true
+
+  - type: textarea
+    id: results
+    attributes:
+      label: Per-task results
+      description: Attach a results file, paste a table, or link to a public report. Include the dataset, task, subject split, metric, and score for each evaluation. Identify any unsupported or missing evaluations.
+    validations:
+      required: true
+
+  - type: textarea
+    id: resources
+    attributes:
+      label: Paper, code, and weights
+      description: If available, share public links and instructions for reproducing the results. Otherwise, you can add these later in this issue.
+    validations:
+      required: false
