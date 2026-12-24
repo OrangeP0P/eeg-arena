@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="#-%E6%A8%A1%E5%9E%8B%E5%BA%93"><img alt="30 EEG FMs" src="https://img.shields.io/badge/EEG%20FMs-30-0A7EA4?style=flat-square"></a>
+  <a href="#-%E6%A8%A1%E5%9E%8B%E5%BA%93"><img alt="40 EEG FMs" src="https://img.shields.io/badge/EEG%20FMs-40-0A7EA4?style=flat-square"></a>
   <a href="#-%E6%A8%A1%E5%9E%8B%E5%BA%93"><img alt="25 传统模型" src="https://img.shields.io/badge/%E4%BC%A0%E7%BB%9F%E6%A8%A1%E5%9E%8B-25-5B8C5A?style=flat-square"></a>
   <a href="datasets/__init__.py"><img alt="29 数据集 / 74 任务" src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE%E9%9B%86%20%2F%20%E4%BB%BB%E5%8A%A1-29%20%2F%2074-2D6A4F?style=flat-square"></a>
   <a href="requirements.txt"><img alt="PyTorch 2.5.1" src="https://img.shields.io/badge/PyTorch-2.5.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"></a>
@@ -23,8 +23,7 @@
 ## 🚩 News
 
 - **[2026-12-24]** 🎉 祝贺 [@dingliang21](https://github.com/dingliang21) 和 [**DMAE-FM**](https://github.com/OrangeP0P/eeg-arena/issues/4) 团队！DMAE-FM 使用 **15,269 小时 EEG 数据**进行预训练，将电极映射至 20 个头皮区域，以适配不同的电极布局。团队提交了 [Protocol I](https://eeg.fm/benchmarks/overall-performance/) 下 **23 个数据集、57 个任务**的全量微调结果。**48 项进入前三，34 项位列第一**。
-- **[2026-12-18]** EEG-Arena 已支持 [MIND-EEG](https://mind.eeg.fm/)，这是一款使用 80 万小时脑电数据预训练的基础模型，欢迎试用！
-- **[2026-12-18]** 🔨 我们已将 [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf)（Meta）、[BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573)（NeurIPS 2026）和 [Mendr](https://neurips.cc/virtual/2026/loc/sydney/poster/149502)（NeurIPS 2026）接入 EEG-Arena。模型代码和完整榜单将于近期更新。
+- **[2026-12-24]** 🔨 EEG-Arena 已接入 [MIND-EEG](https://mind.eeg.fm/)、Meta 的 [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf)、[BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573)（NeurIPS 2026）和 [MENDR](https://neurips.cc/virtual/2026/loc/sydney/poster/149502)（NeurIPS 2026）。这四个模型的完整评测结果即将在[排行榜](https://eeg.fm/leaderboards/)公布！
 - **[2026-12-03]** [HEAR 官方仓库与预训练权重](https://github.com/OrangeP0P/HEAR) 已上线，欢迎使用！
 - **[2026-10-10]** 我们开源了 EEG-Arena 评测工具包 v0.00，并撰写了使用教程。
 - **[2026-09-30]** 我们建立了公开的 [模型排行榜](https://eeg.fm/) 与 [评测结果网站](https://eegarena.eeg.fm/)。
@@ -109,7 +108,7 @@ pip install "mamba-ssm @ git+https://github.com/state-spaces/mamba.git@v2.2.2" \
 将预训练权重统一放在 `models/Weights/` 下，并保留各模型配置所要求的目录名与文件名。
 
 > [!IMPORTANT]
-> 评测所需权重合计约 `10.2 GiB`（`11.0 GB`），建议至少预留 `12 GB` 磁盘空间。完整目录结构如下：
+> 评测所需权重合计约 `12.6 GiB`（`13.5 GB`），建议至少预留 `15 GB` 磁盘空间。完整目录结构如下：
 
 <details>
 <summary><strong>📂 点击展开完整权重目录结构</strong></summary>
@@ -168,8 +167,30 @@ models/
     │   └── github/single_dataset_settings/CHBMIT_tfm_tokenizer_2x2x8/
     │       ├── tfm_encoder_best_model.pth
     │       └── tfm_tokenizer_last.pth
-    └── UniDMFM/
-        └── pretrained_weights.pth
+    ├── UniDMFM/
+    │   └── pretrained_weights.pth
+    ├── MIND/
+    │   ├── mind-tiny.safetensors
+    │   ├── mind-small.safetensors
+    │   ├── mind-base.safetensors
+    │   └── mind-large.safetensors
+    ├── UBM/
+    │   ├── xtiny/
+    │   │   ├── config.json
+    │   │   └── model.safetensors
+    │   ├── tiny/
+    │   │   ├── config.json
+    │   │   └── model.safetensors
+    │   ├── small/
+    │   │   ├── config.json
+    │   │   └── model.safetensors
+    │   └── base/
+    │       ├── config.json
+    │       └── model.safetensors
+    ├── BrainPro/
+    │   └── brainpro-base.pth
+    └── MENDR/
+        └── pretrained.pth
 ```
 
 </details>
@@ -187,7 +208,9 @@ models/
 | REVE | [Base](https://huggingface.co/brain-bzh/reve-base) · [Large](https://huggingface.co/brain-bzh/reve-large) | │ | CodeBrain | [Hugging Face](https://huggingface.co/YjMajy/CodeBrain) |
 | ST-EEGFormer | [GitHub Releases](https://github.com/LiuyinYang1101/STEEGFormer/releases) | │ | SleepFM | [GitHub](https://github.com/zou-group/sleepfm-clinical/tree/main/sleepfm/checkpoints) |
 | SleepGPT | [Figshare](https://doi.org/10.6084/m9.figshare.30626870) | │ | TFM-Tokenizer | [GitHub](https://github.com/Jathurshan0330/TFM-Tokenizer/tree/main/pretrained_weigths) |
-| Uni-DMFM | [Google Drive](https://drive.google.com/file/d/1Dlk6X3YYmJfOjNKu7xaehzLFAIgnATIM/view?usp=drive_link) | │ |  |  |
+| Uni-DMFM | [Google Drive](https://drive.google.com/file/d/1Dlk6X3YYmJfOjNKu7xaehzLFAIgnATIM/view?usp=drive_link) | │ | MIND-EEG | [Hugging Face](https://huggingface.co/OrangeJuicy/mind-eeg/tree/main) |
+| UBM | [xtiny](https://huggingface.co/facebook/universal-brain-xtiny/tree/main) · [tiny](https://huggingface.co/facebook/universal-brain-tiny/tree/main) · [small](https://huggingface.co/facebook/universal-brain-small/tree/main) · [base](https://huggingface.co/facebook/universal-brain-base/tree/main) | │ | BrainPro | [Hugging Face](https://huggingface.co/dycs/BrainPro-V1/blob/main/brainpro-base.pth) |
+| MENDR | [Hugging Face](https://huggingface.co/MatthewChen37/MENDR-Manifold-Embedded-Neural-Data-Representations/blob/main/pretrained.pth) | │ |  |  |
 
 ### Step 3：🗂️ 准备评测数据集
 
@@ -303,7 +326,7 @@ EEG-Arena 提供统一的模型接口、数据集 registry、kernel 与预处理
 
 ## 🧬 模型库
 
-`EEG-Arena` 当前已接入 30 个 EEG FMs 与 25 个监督模型。
+`EEG-Arena` 已接入 65 个模型，包括 40 个 EEG 基础模型（按版本计）和 25 个监督基线模型。
 
 <details>
 <summary><strong>🧠 展开查看基础模型</strong></summary>
@@ -340,6 +363,16 @@ EEG-Arena 提供统一的模型接口、数据集 registry、kernel 与预处理
 | SleepGPT | `sleepgpt` | `large-pretrained` | `raw` | ✓ | — | — |
 | TFM | `tfmtokenizer` | `single-chbmit` | `raw` | — | — | — |
 | Uni-DMFM | `unidmfm` | `base` | `patched` | — | — | — |
+| MIND-EEG | `mind` | `tiny` | `raw` | ✓ | — | — |
+| MIND-EEG | `mind` | `small` | `raw` | ✓ | — | — |
+| MIND-EEG | `mind` | `base` | `raw` | ✓ | — | — |
+| MIND-EEG | `mind` | `large` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `xtiny` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `tiny` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `small` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `base` | `raw` | ✓ | — | — |
+| BrainPro | `brainpro` | `base` | `raw` | ✓ | — | — |
+| MENDR | `mendr` | `base` | `raw` | — | — | — |
 
 </details>
 

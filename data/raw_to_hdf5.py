@@ -14,6 +14,7 @@ import fcntl
 import hashlib
 import inspect
 import os
+import re
 import sys
 import importlib.util
 from contextlib import contextmanager
@@ -125,6 +126,8 @@ def load_pipeline(
     Cache key (returned as second element):
         ``<stem>_<k1><v1>_<k2><v2>...`` (params sorted by key), or just ``<stem>``
         when no params are given, or ``'nopipe'`` when ``pipeline_path`` is ``None``.
+        A module may explicitly export ``CACHE_KEY_STEM`` to share artifacts
+        with another byte-equivalent pipeline implementation.
 
     Args:
         pipeline_path: Path to the pipeline .py file (absolute or relative to
@@ -154,6 +157,20 @@ def load_pipeline(
     spec = importlib.util.spec_from_file_location("_user_pipeline", pipeline_path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+
+    # Pipelines that deliberately produce byte-for-byte equivalent samples may
+    # opt into the same cache namespace.  This is useful for foundation models
+    # whose released preprocessing recipes are identical while preserving
+    # separate, model-named pipeline entry points for provenance.
+    cache_key_stem = getattr(mod, "CACHE_KEY_STEM", None)
+    if cache_key_stem is not None:
+        cache_key_stem = str(cache_key_stem).strip()
+        if not cache_key_stem or not re.fullmatch(r"[A-Za-z0-9_.-]+", cache_key_stem):
+            raise ValueError(
+                f"Invalid CACHE_KEY_STEM={cache_key_stem!r} in '{pipeline_path}'. "
+                "Use only letters, digits, '_', '-', or '.'."
+            )
+        stem = cache_key_stem
 
     has_factory = hasattr(mod, 'make_pipeline') and callable(mod.make_pipeline)
     has_plain   = hasattr(mod, 'pipeline')      and callable(mod.pipeline)

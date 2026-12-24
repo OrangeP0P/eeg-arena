@@ -108,6 +108,62 @@ def safe_notch(raw, picks, notch):
     return raw
 
 
+def zero_phase_iir_notch(raw, picks, notch, quality_factor: float = 30.0):
+    """Apply the released models' scipy Q-factor IIR notch in zero phase."""
+    if not picks:
+        return raw
+    sfreq = float(raw.info["sfreq"])
+    freqs = [freq for freq in _iter_notch_freqs(notch) if 0.0 < freq < sfreq / 2.0]
+    if not freqs:
+        return raw
+    from scipy import signal
+
+    raw.load_data()
+    data = raw._data[picks]
+    for freq in freqs:
+        b, a = signal.iirnotch(freq, float(quality_factor), fs=sfreq)
+        data = signal.filtfilt(b, a, data, axis=-1)
+    raw._data[picks] = data
+    return raw
+
+
+def zero_phase_butterworth(
+    raw,
+    picks,
+    lower_bound: Optional[float],
+    upper_bound: Optional[float],
+    order: int = 5,
+):
+    """Apply a Nyquist-safe zero-phase Butterworth filter via scipy SOS."""
+    if not picks:
+        return raw
+    from scipy import signal
+
+    sfreq = float(raw.info["sfreq"])
+    nyquist = sfreq / 2.0
+    eps = max(1e-6, nyquist * 1e-6)
+    low = _positive_float(lower_bound)
+    high = _positive_float(upper_bound)
+    if low is not None and low >= nyquist - eps:
+        low = None
+    if high is not None:
+        high = min(high, nyquist - eps)
+    if low is not None and high is not None and high <= low:
+        high = None
+    if low is None and high is None:
+        return raw
+    if low is not None and high is not None:
+        cutoff, btype = (low, high), "bandpass"
+    elif low is not None:
+        cutoff, btype = low, "highpass"
+    else:
+        cutoff, btype = high, "lowpass"
+    sos = signal.butter(int(order), cutoff, btype=btype, fs=sfreq, output="sos")
+    raw.load_data()
+    raw._data[picks] = signal.sosfiltfilt(sos, raw._data[picks], axis=-1)
+    return raw
+
+
 def set_average_reference(raw):
     """Average-reference EEG channels when MNE channel metadata supports it."""
     try:
@@ -122,6 +178,30 @@ def scale_picks(raw, picks, factor: float):
         return raw
     raw.load_data()
     raw._data[picks] *= float(factor)
+    return raw
+
+
+def scale_to_uv_per_100(raw, picks, scale="auto"):
+    """Convert heterogeneous EEGUnity inputs to microvolts divided by 100.
+
+    Standard MNE file readers expose EEG in volts, while a few dataset kernels
+    build ``RawArray`` objects directly from MAT/CSV values stored in
+    microvolts. Their robust channel standard deviations differ by roughly six
+    orders of magnitude, so the automatic branch is deliberately conservative:
+    values above 0.01 are treated as microvolts, otherwise as volts. A numeric
+    ``scale`` remains available for an explicit dataset override.
+    """
+    if not picks:
+        return raw
+    raw.load_data()
+    if isinstance(scale, str) and scale.strip().lower() == "auto":
+        channel_std = np.nanstd(raw._data[picks], axis=1)
+        finite = channel_std[np.isfinite(channel_std)]
+        robust_std = float(np.nanmedian(finite)) if finite.size else 0.0
+        factor = 1e-2 if robust_std > 1e-2 else 1e4
+    else:
+        factor = float(scale)
+    raw._data[picks] *= factor
     return raw
 
 

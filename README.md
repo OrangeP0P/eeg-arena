@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="#-model-zoo"><img alt="30 EEG FMs" src="https://img.shields.io/badge/EEG%20FMs-30-0A7EA4?style=flat-square"></a>
+  <a href="#-model-zoo"><img alt="40 EEG FMs" src="https://img.shields.io/badge/EEG%20FMs-40-0A7EA4?style=flat-square"></a>
   <a href="#-model-zoo"><img alt="25 supervised baselines" src="https://img.shields.io/badge/Supervised%20Baselines-25-5B8C5A?style=flat-square"></a>
   <a href="datasets/__init__.py"><img alt="29 datasets / 74 tasks" src="https://img.shields.io/badge/Datasets%20%2F%20Tasks-29%20%2F%2074-2D6A4F?style=flat-square"></a>
   <a href="requirements.txt"><img alt="PyTorch 2.5.1" src="https://img.shields.io/badge/PyTorch-2.5.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"></a>
@@ -23,8 +23,7 @@
 ## 🚩 News
 
 - **[2026-12-24]** 🎉 Congratulations to [@dingliang21](https://github.com/dingliang21) and the [**DMAE-FM**](https://github.com/OrangeP0P/eeg-arena/issues/4) team! Pretrained on **15,269 hours of EEG**, DMAE-FM maps electrodes to 20 scalp regions to accommodate different recording layouts. The team reported full fine-tuning results for all **57 tasks across 23 datasets** in [Protocol I](https://eeg.fm/benchmarks/overall-performance/). DMAE-FM would rank **in the top 3 on 48 tasks** and **first on 34**.
-- **[2026-12-18]** EEG-Arena now supports [MIND-EEG](https://mind.eeg.fm/), a foundation model pretrained on 800k hours of EEG recordings. Give it a try!
-- **[2026-12-18]** 🔨 We’ve integrated [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf) (Meta), [BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573) (NeurIPS 2026), and [Mendr](https://neurips.cc/virtual/2026/loc/sydney/poster/149502) (NeurIPS 2026) into EEG-Arena. We’ll release the model code and update the full leaderboard soon.
+- **[2026-12-24]** 🔨 We’ve added [MIND-EEG](https://mind.eeg.fm/), Meta’s [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf), [BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573) (NeurIPS 2026), and [MENDR](https://neurips.cc/virtual/2026/loc/sydney/poster/149502) (NeurIPS 2026) to EEG-Arena. Full results for all four models are coming to the [leaderboard](https://eeg.fm/leaderboards/) soon!
 - **[2026-12-03]** The official [HEAR repository and pretrained weights](https://github.com/OrangeP0P/HEAR) are now available. Welcome to use them!
 - **[2026-10-10]** We released the EEG-Arena evaluation toolkit v0.00 together with this user guide.
 - **[2026-09-30]** We launched the public [model leaderboard](https://eeg.fm/) and [evaluation results website](https://eegarena.eeg.fm/).
@@ -109,7 +108,7 @@ pip install "mamba-ssm @ git+https://github.com/state-spaces/mamba.git@v2.2.2" \
 Place all pretrained weights under `models/Weights/`, preserving the directory names and filenames required by each model configuration.
 
 > [!IMPORTANT]
-> The complete set of evaluation weights occupies approximately `10.2 GiB` (`11.0 GB`). Reserve at least `12 GB` of disk space. The expected directory structure is shown below.
+> The complete set of evaluation weights occupies approximately `12.6 GiB` (`13.5 GB`). Reserve at least `15 GB` of disk space. The expected directory structure is shown below.
 
 <details>
 <summary><strong>📂 Expand the complete weight directory structure</strong></summary>
@@ -168,8 +167,30 @@ models/
     │   └── github/single_dataset_settings/CHBMIT_tfm_tokenizer_2x2x8/
     │       ├── tfm_encoder_best_model.pth
     │       └── tfm_tokenizer_last.pth
-    └── UniDMFM/
-        └── pretrained_weights.pth
+    ├── UniDMFM/
+    │   └── pretrained_weights.pth
+    ├── MIND/
+    │   ├── mind-tiny.safetensors
+    │   ├── mind-small.safetensors
+    │   ├── mind-base.safetensors
+    │   └── mind-large.safetensors
+    ├── UBM/
+    │   ├── xtiny/
+    │   │   ├── config.json
+    │   │   └── model.safetensors
+    │   ├── tiny/
+    │   │   ├── config.json
+    │   │   └── model.safetensors
+    │   ├── small/
+    │   │   ├── config.json
+    │   │   └── model.safetensors
+    │   └── base/
+    │       ├── config.json
+    │       └── model.safetensors
+    ├── BrainPro/
+    │   └── brainpro-base.pth
+    └── MENDR/
+        └── pretrained.pth
 ```
 
 </details>
@@ -187,7 +208,9 @@ Download weights from the official sources below and place them according to the
 | REVE | [Base](https://huggingface.co/brain-bzh/reve-base) · [Large](https://huggingface.co/brain-bzh/reve-large) | │ | CodeBrain | [Hugging Face](https://huggingface.co/YjMajy/CodeBrain) |
 | ST-EEGFormer | [GitHub Releases](https://github.com/LiuyinYang1101/STEEGFormer/releases) | │ | SleepFM | [GitHub](https://github.com/zou-group/sleepfm-clinical/tree/main/sleepfm/checkpoints) |
 | SleepGPT | [Figshare](https://doi.org/10.6084/m9.figshare.30626870) | │ | TFM-Tokenizer | [GitHub](https://github.com/Jathurshan0330/TFM-Tokenizer/tree/main/pretrained_weigths) |
-| Uni-DMFM | [Google Drive](https://drive.google.com/file/d/1Dlk6X3YYmJfOjNKu7xaehzLFAIgnATIM/view?usp=drive_link) | │ |  |  |
+| Uni-DMFM | [Google Drive](https://drive.google.com/file/d/1Dlk6X3YYmJfOjNKu7xaehzLFAIgnATIM/view?usp=drive_link) | │ | MIND-EEG | [Hugging Face](https://huggingface.co/OrangeJuicy/mind-eeg/tree/main) |
+| UBM | [xtiny](https://huggingface.co/facebook/universal-brain-xtiny/tree/main) · [tiny](https://huggingface.co/facebook/universal-brain-tiny/tree/main) · [small](https://huggingface.co/facebook/universal-brain-small/tree/main) · [base](https://huggingface.co/facebook/universal-brain-base/tree/main) | │ | BrainPro | [Hugging Face](https://huggingface.co/dycs/BrainPro-V1/blob/main/brainpro-base.pth) |
+| MENDR | [Hugging Face](https://huggingface.co/MatthewChen37/MENDR-Manifold-Embedded-Neural-Data-Representations/blob/main/pretrained.pth) | │ |  |  |
 
 ### Step 3: 🗂️ Prepare evaluation datasets
 
@@ -303,7 +326,7 @@ EEG-Arena provides a unified model interface, dataset registry, kernels, and pre
 
 ## 🧬 Model Zoo
 
-`EEG-Arena` currently integrates 30 EEG FMs and 25 supervised models.
+`EEG-Arena` supports 65 models, including 40 EEG foundation model variants and 25 supervised baselines.
 
 <details>
 <summary><strong>🧠 Expand the foundation models</strong></summary>
@@ -340,6 +363,16 @@ EEG-Arena provides a unified model interface, dataset registry, kernels, and pre
 | SleepGPT | `sleepgpt` | `large-pretrained` | `raw` | ✓ | — | — |
 | TFM | `tfmtokenizer` | `single-chbmit` | `raw` | — | — | — |
 | Uni-DMFM | `unidmfm` | `base` | `patched` | — | — | — |
+| MIND-EEG | `mind` | `tiny` | `raw` | ✓ | — | — |
+| MIND-EEG | `mind` | `small` | `raw` | ✓ | — | — |
+| MIND-EEG | `mind` | `base` | `raw` | ✓ | — | — |
+| MIND-EEG | `mind` | `large` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `xtiny` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `tiny` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `small` | `raw` | ✓ | — | — |
+| UBM | `ubm` | `base` | `raw` | ✓ | — | — |
+| BrainPro | `brainpro` | `base` | `raw` | ✓ | — | — |
+| MENDR | `mendr` | `base` | `raw` | — | — | — |
 
 </details>
 
