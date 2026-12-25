@@ -22,7 +22,7 @@
 
 ## 🚩 News
 
-- **[2026-12-24]** 🎉 Congratulations to the teams at [savorcode](https://savorcode.com/) and the National University of Defense Technology on the release of their EEG foundation model [**DenoLEM**](https://github.com/OrangeP0P/eeg-arena/issues/4)! Pretrained on **15,269 hours of EEG**, DenoLEM maps electrodes to 20 scalp regions to accommodate different electrode layouts. The team submitted full fine-tuning results for all **57 tasks across 23 datasets** under [Protocol I](https://eeg.fm/benchmarks/overall-performance/). The reported scores would place DenoLEM **in the top three on 48 tasks** and **first on 34**.
+- **[2026-12-24]** 🎉 Congratulations to the teams at [savorcode](https://savorcode.com/) and the National University of Defense Technology on the release of their EEG foundation model [**DenoLEM**](https://github.com/savorcode/DenoLEM)! Pretrained on **15,269 hours of EEG**, DenoLEM maps electrodes to 20 scalp regions to accommodate different electrode layouts. The team submitted full fine-tuning results for all **57 tasks across 23 datasets** under [Protocol I](https://eeg.fm/benchmarks/overall-performance/). The reported scores would place DenoLEM **in the top three on 48 tasks** and **first on 34**.
 - **[2026-12-24]** 🔨 We’ve added [MIND-EEG](https://mind.eeg.fm/), Meta’s [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf), [BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573) (NeurIPS 2026), and [MENDR](https://neurips.cc/virtual/2026/loc/sydney/poster/149502) (NeurIPS 2026) to EEG-Arena. Full results for all four models are coming to the [leaderboard](https://eeg.fm/leaderboards/) soon!
 - **[2026-12-03]** The official [HEAR repository and pretrained weights](https://github.com/OrangeP0P/HEAR) are now available. Welcome to use them!
 - **[2026-10-10]** We released the EEG-Arena evaluation toolkit v0.00 together with this user guide.
@@ -62,7 +62,7 @@ Once your paper or arXiv preprint, code, and pretrained weights are public, add 
 
 | Model | Contributor | Pretraining | Parameters | Evaluation | Status |
 |:--|:--|--:|--:|:--|:--|
-| [DMAE-FM](https://github.com/OrangeP0P/eeg-arena/issues/4) | [@dingliang21](https://github.com/dingliang21) | 15.3k hours | 101.9M | 57 tasks · FFT | 📨 Submitted |
+| [DenoLEM](https://github.com/savorcode/DenoLEM) | [@dingliang21](https://github.com/dingliang21) | 15.3k hours | 101.9M | 57 tasks · FFT | 📨 Submitted |
 | [LEAF](https://github.com/Jiang-Muyun/LEAF) | [@Jiang-Muyun](https://github.com/Jiang-Muyun) | 885.71 hours | 26.42M | Official evaluation requested | 📦 Released |
 
 <details>
