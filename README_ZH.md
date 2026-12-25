@@ -22,7 +22,7 @@
 
 ## 🚩 News
 
-- **[2026-12-24]** 🎉 祝贺 [@dingliang21](https://github.com/dingliang21) 和 [**DMAE-FM**](https://github.com/OrangeP0P/eeg-arena/issues/4) 团队！DMAE-FM 使用 **15,269 小时 EEG 数据**进行预训练，将电极映射至 20 个头皮区域，以适配不同的电极布局。团队提交了 [Protocol I](https://eeg.fm/benchmarks/overall-performance/) 下 **23 个数据集、57 个任务**的全量微调结果。**48 项进入前三，34 项位列第一**。
+- **[2026-12-24]** 🎉 祝贺[思维刻度](https://savorcode.com/)联合国防科大团队发布脑电基础大模型 [**DenoLEM**](https://github.com/OrangeP0P/eeg-arena/issues/4)！DenoLEM 使用 **15,269 小时 EEG 数据**进行预训练，将电极映射至 20 个头皮区域，以适配不同的电极布局。团队提交了 [Protocol I](https://eeg.fm/benchmarks/overall-performance/) 下 **23 个数据集、57 个任务**的全量微调结果。**48 项进入前三，34 项位列第一**。
 - **[2026-12-24]** 🔨 EEG-Arena 已接入 [MIND-EEG](https://mind.eeg.fm/)、Meta 的 [Universal Brain Model](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf)、[BrainPro](https://neurips.cc/virtual/2026/loc/sydney/poster/148573)（NeurIPS 2026）和 [MENDR](https://neurips.cc/virtual/2026/loc/sydney/poster/149502)（NeurIPS 2026）。这四个模型的完整评测结果即将在[排行榜](https://eeg.fm/leaderboards/)公布！
 - **[2026-12-03]** [HEAR 官方仓库与预训练权重](https://github.com/OrangeP0P/HEAR) 已上线，欢迎使用！
 - **[2026-10-10]** 我们开源了 EEG-Arena 评测工具包 v0.00，并撰写了使用教程。
