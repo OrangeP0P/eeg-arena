@@ -16,6 +16,8 @@
   <a href="datasets/__init__.py"><img alt="29 datasets / 74 tasks" src="https://img.shields.io/badge/Datasets%20%2F%20Tasks-29%20%2F%2074-2D6A4F?style=flat-square"></a>
   <a href="requirements.txt"><img alt="PyTorch 2.5.1" src="https://img.shields.io/badge/PyTorch-2.5.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"></a>
   <a href="#%EF%B8%8F-deployment-tools"><img alt="single-run and batch workflows" src="https://img.shields.io/badge/Single--run%20%2B%20Batch%20Workflows-6C757D?style=flat-square"></a>
+  <br>
+  <a href="https://github.com/OrangeP0P/eeg-arena/blob/traffic/daily.csv" title="View daily counts (UTC)"><img alt="GitHub clones and views since tracking began" src="https://raw.githubusercontent.com/OrangeP0P/eeg-arena/traffic/traffic.svg"></a>
 </p>
 
 ---

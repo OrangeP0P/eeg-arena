@@ -1,0 +1,50 @@
+name: GitHub Traffic
+
+# Configure TRAFFIC_TOKEN for just this repository (Administration: read).
+# Only the built-in GITHUB_TOKEN publishes the two public counters and daily CSV.
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/traffic.yml
+      - .github/scripts/update_traffic.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eeg-arena-traffic
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'OrangeP0P/eeg-arena' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read daily clone and view counts
+        env:
+          GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Set the TRAFFIC_TOKEN Actions secret with Administration (read) for this repository."
+            exit 1
+          fi
+          for metric in clones views; do
+            gh api "repos/$GITHUB_REPOSITORY/traffic/$metric?per=day" > "$RUNNER_TEMP/$metric.json"
+          done
+
+      - name: Update the traffic branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Fetch just this script at the triggering commit, without cloning the repository.
+          gh api -H "Accept: application/vnd.github.raw+json" \
+            "repos/$GITHUB_REPOSITORY/contents/.github/scripts/update_traffic.py?ref=$GITHUB_SHA" \
+            > "$RUNNER_TEMP/update_traffic.py"
+          python3 "$RUNNER_TEMP/update_traffic.py"
