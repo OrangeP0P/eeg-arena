@@ -16,8 +16,6 @@
   <a href="datasets/__init__.py"><img alt="29 数据集 / 74 任务" src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE%E9%9B%86%20%2F%20%E4%BB%BB%E5%8A%A1-29%20%2F%2074-2D6A4F?style=flat-square"></a>
   <a href="requirements.txt"><img alt="PyTorch 2.5.1" src="https://img.shields.io/badge/PyTorch-2.5.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"></a>
   <a href="#%EF%B8%8F-%E9%83%A8%E7%BD%B2%E5%B7%A5%E5%85%B7"><img alt="单任务与批量工作流" src="https://img.shields.io/badge/%E5%8D%95%E4%BB%BB%E5%8A%A1%20%2B%20%E6%89%B9%E9%87%8F%E5%B7%A5%E4%BD%9C%E6%B5%81-6C757D?style=flat-square"></a>
-  <br>
-  <a href="https://github.com/OrangeP0P/eeg-arena/blob/traffic/daily.csv" title="查看每日统计（UTC）"><img alt="GitHub 开始统计以来的克隆次数和浏览量" src="https://raw.githubusercontent.com/OrangeP0P/eeg-arena/traffic/traffic.svg"></a>
 </p>
 
 ---
